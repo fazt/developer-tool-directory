@@ -1,0 +1,340 @@
+openapi: 3.0.3
+info:
+  title: Developer Tool Directory API
+  version: 0.1.0
+  description: API for browsing developer tools, categories, tags, search and public submissions.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [System]
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/tools:
+    get:
+      summary: List published tools
+      tags: [Tools]
+      parameters:
+        - $ref: "#/components/parameters/CategoryQuery"
+        - $ref: "#/components/parameters/PricingQuery"
+        - $ref: "#/components/parameters/PlatformQuery"
+        - $ref: "#/components/parameters/TagQuery"
+        - $ref: "#/components/parameters/SearchQuery"
+      responses:
+        "200":
+          description: Published tools
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tool"
+  /api/tools/{slug}:
+    get:
+      summary: Get a tool by slug
+      tags: [Tools]
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: astro
+      responses:
+        "200":
+          description: Tool detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tool"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/categories:
+    get:
+      summary: List categories
+      tags: [Categories]
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+  /api/categories/{slug}/tools:
+    get:
+      summary: List tools by category
+      tags: [Categories, Tools]
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: frontend
+      responses:
+        "200":
+          description: Published tools in a category
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tool"
+  /api/tags:
+    get:
+      summary: List tags
+      tags: [Tags]
+      responses:
+        "200":
+          description: Tags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tag"
+  /api/search:
+    get:
+      summary: Search tools
+      tags: [Search]
+      parameters:
+        - $ref: "#/components/parameters/SearchQuery"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tool"
+  /api/submissions:
+    post:
+      summary: Submit a new tool for review
+      tags: [Submissions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubmissionInput"
+      responses:
+        "201":
+          description: Submission created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+components:
+  parameters:
+    CategoryQuery:
+      name: category
+      in: query
+      schema:
+        type: string
+      example: frontend
+    PricingQuery:
+      name: pricing
+      in: query
+      schema:
+        type: string
+        enum: [free, freemium, paid, open_source, unknown]
+      example: open_source
+    PlatformQuery:
+      name: platform
+      in: query
+      schema:
+        type: string
+      example: web
+    TagQuery:
+      name: tag
+      in: query
+      schema:
+        type: string
+      example: typescript
+    SearchQuery:
+      name: q
+      in: query
+      schema:
+        type: string
+      example: astro
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/APIError"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/APIError"
+  schemas:
+    APIError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, slug, description, createdAt, updatedAt]
+    Tag:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, slug, createdAt, updatedAt]
+    Tool:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        shortDescription:
+          type: string
+        longDescription:
+          type: string
+        websiteUrl:
+          type: string
+          format: uri
+        githubUrl:
+          type: string
+          format: uri
+        docsUrl:
+          type: string
+          format: uri
+        logoUrl:
+          type: string
+          format: uri
+        pricingType:
+          type: string
+        platform:
+          type: string
+        isOpenSource:
+          type: boolean
+        category:
+          $ref: "#/components/schemas/Category"
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tag"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - slug
+        - shortDescription
+        - longDescription
+        - websiteUrl
+        - pricingType
+        - platform
+        - isOpenSource
+        - category
+        - tags
+        - createdAt
+        - updatedAt
+    CreateSubmissionInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Astro
+        websiteUrl:
+          type: string
+          format: uri
+          example: https://astro.build
+        description:
+          type: string
+          example: Framework web para crear sitios rapidos orientados a contenido.
+        githubUrl:
+          type: string
+          format: uri
+          example: https://github.com/withastro/astro
+        docsUrl:
+          type: string
+          format: uri
+          example: https://docs.astro.build
+        pricingType:
+          type: string
+          example: open_source
+        suggestedCategory:
+          type: string
+          example: frontend
+        suggestedTags:
+          type: array
+          items:
+            type: string
+          example: [astro, frontend]
+      required: [name, websiteUrl, description]
+    Submission:
+      allOf:
+        - $ref: "#/components/schemas/CreateSubmissionInput"
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            status:
+              type: string
+              example: pending
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+          required: [id, status, createdAt, updatedAt]

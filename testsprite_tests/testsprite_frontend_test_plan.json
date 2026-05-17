@@ -1,0 +1,796 @@
+[
+  {
+    "id": "TC001",
+    "title": "Discover featured tools from the homepage",
+    "description": "Verifies that a visitor can inspect featured tools on the homepage and open a tool detail page to review its profile.",
+    "category": "Discover tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify featured tools are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click a featured tool card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tool detail page displays the tool profile and screenshots"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Inspect a full tool profile",
+    "description": "Verify that a visitor can open a tool detail page and review the full static profile, including screenshots, links, and supporting content.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools/[slug]"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tool profile details are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify screenshots, external links, and related tools are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Discover tools from the homepage catalog entry point",
+    "description": "Verifies that a visitor can move from the homepage into the full catalog and open a tool detail page from the listings.",
+    "category": "Discover tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view the full catalog"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tool catalog is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click a tool card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tool detail page displays related tools and external links"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Browse and inspect tool details from the catalog",
+    "description": "Verifies that a visitor can browse the catalog, open a tool card, and review the full tool profile including related tools.",
+    "category": "Discover tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify tool cards are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click a tool card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tool detail page displays the tool description, pros and cons, and related tools"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Search from the homepage and reach catalog results URL",
+    "description": "Verifies that a visitor can search from the homepage and land on the catalog page with the search query preserved in the URL.",
+    "category": "Search tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the search field with a valid tool name"
+      },
+      {
+        "type": "action",
+        "description": "Submit the search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the tool catalog with the search query preserved in the URL"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Search from the catalog and preserve query parameters",
+    "description": "Verifies that a visitor can search from the catalog page and land on the catalog URL with the submitted query parameters preserved.",
+    "category": "Search tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the search field with a valid tool name"
+      },
+      {
+        "type": "action",
+        "description": "Submit the search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the catalog URL preserves the submitted search query"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Open an alternative tool from a tool page",
+    "description": "Verify that a visitor can move from one tool detail page to a related or similar tool and compare the two profiles visually.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools/[slug]"
+      },
+      {
+        "type": "action",
+        "description": "Click a related or similar tool card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a different tool profile is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new page still shows related tool options"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Compare tools in the static table",
+    "description": "Verify that a visitor can open the comparison page and scan multiple tools across a static attribute table.",
+    "category": "Compare tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /compare"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the comparison table is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify multiple tools and attribute columns are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Use an available official resource from a tool page",
+    "description": "Verify that a visitor can open an available official, GitHub, or documentation link from a tool detail page.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools/[slug]"
+      },
+      {
+        "type": "action",
+        "description": "Click an available official resource link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the external resource opens from the tool profile"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Browse categories from the category index",
+    "description": "Verifies that a visitor can open the category index, select a category, and review the tools listed for that category.",
+    "category": "Browse categories",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /categories"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify category cards are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click a category card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the category detail page displays the tools in that category"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Review tool pros and cons",
+    "description": "Verify that a visitor can inspect the strengths and limitations section on a tool detail page before choosing a tool.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools/[slug]"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the pros and cons content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the use cases and technical details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Open a category from the sidebar and return to the full catalog",
+    "description": "Verifies that a visitor can use the category sidebar link on the category index, inspect a category page, and navigate back to the full tools catalog.",
+    "category": "Browse categories",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /categories"
+      },
+      {
+        "type": "action",
+        "description": "Click a category link from the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the category detail page displays the tools in that category"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view all tools"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the full tools catalog is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Browse categories and open a category page",
+    "description": "Verify that a visitor can open the categories index, choose a category, and review the tools listed for that category.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /categories"
+      },
+      {
+        "type": "action",
+        "description": "Click a category card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected category details are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the category tool list is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Browse the tools catalog from a category page",
+    "description": "Verify that a visitor can move from a category page back to the full tools catalog for broader browsing.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /categories"
+      },
+      {
+        "type": "action",
+        "description": "Click a category card"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view all tools"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the full tools catalog is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify tool cards are displayed in the catalog"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC015",
+    "title": "Submit a complete tool suggestion",
+    "description": "Verify that a visitor can fill out the tool suggestion form and see the form submit state after providing all required details.",
+    "category": "Submit a tool suggestion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /submit"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the tool name field with a unique tool name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the official URL field with a valid URL"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the GitHub URL field with a valid URL"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the documentation URL field with a valid URL"
+      },
+      {
+        "type": "action",
+        "description": "Select a category"
+      },
+      {
+        "type": "action",
+        "description": "Select a pricing option"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the description field with a short tool description"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the tags field with relevant tags"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a submission confirmation or success state is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the form remains visible or resets as a completed suggestion form"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "Complete the registration form successfully",
+    "description": "A visitor can enter valid registration details, accept the updates checkbox, submit the form, and see a success status.",
+    "category": "Registration UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /register"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the name field with Test User"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Select a primary role"
+      },
+      {
+        "type": "action",
+        "description": "Accept the updates checkbox"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success status is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC017",
+    "title": "Submit a tool suggestion through the form",
+    "description": "Verifies that a tool suggester can fill out the suggestion form and see the UI feedback after submission.",
+    "category": "Tool suggestion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /submit"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the tool suggestion form with valid details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the suggestion form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a submission confirmation is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "Submit a login form with valid credentials",
+    "description": "Verify that a visitor can use the login UI and see a successful sign-in state after entering valid credentials.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a successful login state is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form is no longer in the initial empty state"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Complete the login form successfully",
+    "description": "A visitor can enter valid login details, submit the form, and see a success status.",
+    "category": "Login UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Toggle the remember me option"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success status is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Submit a registration form with valid details",
+    "description": "Verify that a visitor can use the registration UI and see a successful registration state after entering valid account details.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /register"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the name field with a unique display name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Select a role"
+      },
+      {
+        "type": "action",
+        "description": "Accept the terms checkbox"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a successful registration state is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration form is no longer in the initial empty state"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "View curated collections",
+    "description": "Verify that a visitor can open the collections page and review starter stack groupings.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /collections"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify curated collections are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify tools are grouped into collection sections"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "View the static analytics dashboard",
+    "description": "A visitor can open the dashboard and review the static analytics sections.",
+    "category": "Analytics dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard cards are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard charts are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Show login validation for missing required fields",
+    "description": "A visitor can submit the login form with required fields empty and see validation errors.",
+    "category": "Login UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC024",
+    "title": "See validation on the login form",
+    "description": "Verifies that a visitor sees validation feedback when attempting to sign in without required login fields.",
+    "category": "Login UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form without entering credentials"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login validation errors are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "Open the dashboard overview",
+    "description": "Verify that a visitor can open the static analytics dashboard and review the overview metrics.",
+    "category": "View tool details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard overview is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify analytics metrics and chart content are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "Show registration validation for missing required fields",
+    "description": "A visitor can submit the registration form with required fields empty and see validation errors.",
+    "category": "Registration UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /register"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC027",
+    "title": "Open the static dashboard from any route",
+    "description": "Verifies that a visitor can open the static analytics dashboard and view its metrics content.",
+    "category": "Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the analytics dashboard content is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC028",
+    "title": "Use the catalog sort control visually",
+    "description": "Verifies that a visitor can interact with the catalog sort control and keep browsing the displayed tool cards.",
+    "category": "Discover tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /tools"
+      },
+      {
+        "type": "action",
+        "description": "Select a different sort option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the sort control reflects the selected option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify tool cards remain displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC029",
+    "title": "Validate empty tool suggestion fields",
+    "description": "Verify that a visitor sees validation feedback when trying to submit the suggestion form without required information.",
+    "category": "Submit a tool suggestion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /submit"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form without entering required details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation feedback is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the form is not completed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC030",
+    "title": "Open the registration page from login",
+    "description": "A visitor can move from the login page to the registration page.",
+    "category": "Login UI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Open the registration page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration page is visible"
+      }
+    ],
+    "priority": "Low"
+  }
+]

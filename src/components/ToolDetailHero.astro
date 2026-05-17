@@ -1,0 +1,42 @@
+---
+import PricingBadge from "@components/PricingBadge.astro";
+import PlatformBadge from "@components/PlatformBadge.astro";
+import TagBadge from "@components/TagBadge.astro";
+import { initials } from "@utils/format";
+import type { Tool } from "@data/tools";
+
+type Props = {
+  tool: Tool;
+};
+
+const { tool } = Astro.props;
+---
+
+<section class="border-b border-ink bg-chalk">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_360px] lg:px-8">
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="grid h-16 w-16 place-items-center border border-ink font-mono text-lg font-bold" style={`background:${tool.accent}`}>{initials(tool.name)}</div>
+        <div>
+          <p class="metric-label text-ink/55">{tool.category}</p>
+          <h1 class="font-display text-5xl font-bold leading-none md:text-6xl">{tool.name}</h1>
+        </div>
+      </div>
+      <p class="mt-6 max-w-3xl text-xl leading-8 text-ink/78">{tool.shortDescription}</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <PricingBadge pricing={tool.pricing} />
+        {tool.platforms.map((platform) => <PlatformBadge platform={platform} />)}
+        {tool.isOpenSource && <TagBadge label="Open source" />}
+      </div>
+    </div>
+
+    <div class="surface p-4">
+      <p class="metric-label text-ink/55">Acciones</p>
+      <div class="mt-4 grid gap-3">
+        <a class="focus-ring border border-ink bg-acid px-4 py-3 text-center font-bold shadow-hard hover:bg-chalk" href={tool.websiteUrl}>Sitio oficial</a>
+        {tool.docsUrl && <a class="focus-ring border border-ink bg-chalk px-4 py-3 text-center font-bold hover:bg-paper" href={tool.docsUrl}>Documentacion</a>}
+        {tool.githubUrl && <a class="focus-ring border border-ink bg-chalk px-4 py-3 text-center font-bold hover:bg-paper" href={tool.githubUrl}>GitHub</a>}
+      </div>
+    </div>
+  </div>
+</section>

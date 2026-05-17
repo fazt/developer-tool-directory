@@ -1,0 +1,28 @@
+---
+import type { Tool } from "@data/tools";
+
+type Props = {
+  tool: Tool;
+};
+
+const { tool } = Astro.props;
+
+const links = [
+  ["Website", tool.websiteUrl],
+  ["GitHub", tool.githubUrl],
+  ["Docs", tool.docsUrl],
+  ["Changelog", tool.changelogUrl]
+].filter(([, href]) => href);
+---
+
+<div class="surface p-5">
+  <h2 class="font-display text-2xl font-bold">Links utiles</h2>
+  <div class="mt-4 grid gap-3">
+    {links.map(([label, href]) => (
+      <a class="flex items-center justify-between border border-ink bg-chalk px-3 py-3 font-bold hover:bg-acid" href={href}>
+        <span>{label}</span>
+        <span class="font-mono text-xs">OPEN</span>
+      </a>
+    ))}
+  </div>
+</div>

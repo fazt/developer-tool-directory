@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import SearchBar from "@components/SearchBar.astro";
+import ToolGrid from "@components/ToolGrid.astro";
+import FilterSidebar from "@components/FilterSidebar.astro";
+import { fetchTools } from "@data/api";
+
+const q = Astro.url.searchParams.get("q") ?? "";
+const pricing = Astro.url.searchParams.get("pricing") ?? "";
+const tools = await fetchTools({ q, pricing });
+---
+
+<BaseLayout title="Explorar herramientas | DevTool Directory" description="Explora herramientas por categoria, precio, plataforma y stack.">
+  <section class="border-b border-ink bg-chalk">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <p class="metric-label text-ink/55">Exploracion</p>
+      <h1 class="font-display text-5xl font-bold leading-none md:text-6xl">Catalogo de herramientas</h1>
+      <div class="mt-6">
+        <SearchBar compact />
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[280px_1fr] lg:px-8">
+    <FilterSidebar />
+    <div>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p class="font-bold">{tools.length} herramientas encontradas{q && ` para "${q}"`}</p>
+        <select class="focus-ring border border-ink bg-chalk px-3 py-2 font-bold" aria-label="Ordenar">
+          <option>Orden: popularidad</option>
+          <option>Recientes</option>
+          <option>Open source</option>
+          <option>Destacadas</option>
+        </select>
+      </div>
+      <ToolGrid tools={tools} />
+    </div>
+  </section>
+</BaseLayout>

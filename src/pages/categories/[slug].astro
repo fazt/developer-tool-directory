@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ToolGrid from "@components/ToolGrid.astro";
+import { fetchCategories, fetchCategoryBySlug, fetchTools } from "@data/api";
+
+export async function getStaticPaths() {
+  const categories = await fetchCategories();
+  return categories.map((category) => ({ params: { slug: category.slug } }));
+}
+
+const category = await fetchCategoryBySlug(Astro.params.slug ?? "");
+
+if (!category) {
+  return Astro.redirect("/categories");
+}
+
+const categoryTools = await fetchTools({ category: category.slug });
+---
+
+<BaseLayout title={`${category.name} | DevTool Directory`} description={category.description}>
+  <section class="border-b border-ink bg-chalk">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <span class="metric-label border border-ink bg-acid px-2 py-1">{category.signal}</span>
+      <h1 class="mt-4 font-display text-5xl font-bold leading-none md:text-6xl">{category.name}</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-8 text-ink/75">{category.description}</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="metric-label text-ink/55">Listado</p>
+        <h2 class="font-display text-4xl font-bold">{categoryTools.length} herramientas</h2>
+      </div>
+      <a class="font-mono text-sm font-bold text-sea hover:text-copper" href="/tools">Explorar todo</a>
+    </div>
+    <ToolGrid tools={categoryTools} />
+  </section>
+</BaseLayout>

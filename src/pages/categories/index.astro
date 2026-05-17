@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import CategoryCard from "@components/CategoryCard.astro";
+import { fetchCategories, fetchTools, withCategoryCounts } from "@data/api";
+
+const tools = await fetchTools();
+const categories = await fetchCategories();
+const categoryCounts = withCategoryCounts(categories, tools);
+---
+
+<BaseLayout title="Categorias | DevTool Directory" description="Explora categorias de herramientas para desarrollo, APIs, DevOps, analytics, testing y bases de datos.">
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <p class="metric-label text-ink/55">Categorias</p>
+    <h1 class="font-display text-5xl font-bold leading-none md:text-6xl">Mapa de herramientas por area</h1>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {categoryCounts.map((category) => <CategoryCard category={category} />)}
+    </div>
+  </section>
+</BaseLayout>

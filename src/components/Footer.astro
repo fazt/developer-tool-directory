@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink bg-rail text-chalk">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] lg:px-8">
+    <div>
+      <p class="font-display text-2xl font-bold">DevTool Directory</p>
+      <p class="mt-2 max-w-2xl text-sm text-chalk/72">
+        Indice estatico para descubrir, comparar y guardar herramientas utiles para desarrollo.
+      </p>
+    </div>
+    <div class="grid gap-2 text-sm font-bold text-chalk/78 sm:grid-cols-2">
+      <a href="/tools" class="hover:text-acid">Explorar</a>
+      <a href="/categories" class="hover:text-acid">Categorias</a>
+      <a href="/compare" class="hover:text-acid">Comparar</a>
+      <a href="/submit" class="hover:text-acid">Enviar</a>
+    </div>
+  </div>
+  <div class="border-t border-chalk/20 px-4 py-3 text-center font-mono text-xs text-chalk/60">MVP UI estatica - {year}</div>
+</footer>

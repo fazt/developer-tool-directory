@@ -1,0 +1,22 @@
+---
+type Props = {
+  category: {
+    name: string;
+    slug: string;
+    description: string;
+    signal: string;
+    count?: number;
+  };
+};
+
+const { category } = Astro.props;
+---
+
+<a href={`/categories/${category.slug}`} class="focus-ring group grid min-h-44 border border-ink bg-chalk p-5 shadow-hard transition hover:-translate-y-1 hover:bg-paper">
+  <div class="flex items-start justify-between gap-4">
+    <span class="grid h-12 min-w-12 place-items-center border border-ink bg-rail px-3 font-mono text-xs font-bold text-acid">{category.signal}</span>
+    <span class="metric-label text-ink/55">{category.count ?? 0} tools</span>
+  </div>
+  <h3 class="mt-5 font-display text-3xl font-bold">{category.name}</h3>
+  <p class="mt-2 text-sm leading-6 text-ink/70">{category.description}</p>
+</a>

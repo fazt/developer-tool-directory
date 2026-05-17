@@ -1,0 +1,125 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ToolDetailHero from "@components/ToolDetailHero.astro";
+import ToolLinks from "@components/ToolLinks.astro";
+import ScreenshotGallery from "@components/ScreenshotGallery.astro";
+import ToolGrid from "@components/ToolGrid.astro";
+import TagBadge from "@components/TagBadge.astro";
+import { fetchToolBySlug, fetchTools } from "@data/api";
+
+export async function getStaticPaths() {
+  const tools = await fetchTools();
+  return tools.map((tool) => ({ params: { slug: tool.slug } }));
+}
+
+const tools = await fetchTools();
+const tool = await fetchToolBySlug(Astro.params.slug ?? "");
+
+if (!tool) {
+  return Astro.redirect("/tools");
+}
+
+const similar = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug);
+const alternatives = tools.filter((item) => tool.alternatives.includes(item.name));
+const relatedTools = [...alternatives, ...similar];
+const relatedFallback = tools.filter((item) => item.slug !== tool.slug && item.featured).slice(0, 3);
+const related = (relatedTools.length > 0 ? relatedTools : relatedFallback).slice(0, 3);
+---
+
+<BaseLayout title={`${tool.name} | DevTool Directory`} description={tool.shortDescription}>
+  <ToolDetailHero tool={tool} />
+
+  <section class="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_330px] lg:px-8">
+    <article class="grid gap-6">
+      <div class="surface p-6">
+        <p class="metric-label text-ink/55">Descripcion</p>
+        <p class="mt-3 text-lg leading-8 text-ink/78">{tool.longDescription}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {tool.tags.map((tag) => <TagBadge label={tag} />)}
+          {tool.stack.map((tag) => <TagBadge label={tag} />)}
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="surface p-5">
+          <h2 class="font-display text-2xl font-bold">Casos de uso</h2>
+          <ul class="mt-4 grid gap-3">
+            {tool.useCases.map((item) => <li class="border border-ink/25 bg-chalk px-3 py-2 font-bold">{item}</li>)}
+          </ul>
+        </div>
+        <div class="surface p-5">
+          <h2 class="font-display text-2xl font-bold">Pros y contras</h2>
+          <div class="mt-4 grid gap-4">
+            <div>
+              <p class="metric-label text-sea">Pros</p>
+              <ul class="mt-2 grid gap-2 text-sm leading-6">
+                {tool.pros.map((item) => <li>+ {item}</li>)}
+              </ul>
+            </div>
+            <div>
+              <p class="metric-label text-copper">Contras</p>
+              <ul class="mt-2 grid gap-2 text-sm leading-6">
+                {tool.cons.map((item) => <li>- {item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ScreenshotGallery tool={tool} />
+
+      <div aria-labelledby="related-tools-heading" data-related-tools>
+        <div class="mb-5">
+          <p class="metric-label text-ink/55">Relacionadas</p>
+          <h2 id="related-tools-heading" class="font-display text-4xl font-bold">Related tools / Herramientas relacionadas</h2>
+        </div>
+        <ToolGrid tools={related} />
+      </div>
+
+      {similar.length > 0 && (
+        <div aria-labelledby="similar-tools-heading">
+          <div class="mb-5">
+            <p class="metric-label text-ink/55">Relacionadas</p>
+            <h2 id="similar-tools-heading" class="font-display text-4xl font-bold">Herramientas similares</h2>
+          </div>
+          <ToolGrid tools={similar} />
+        </div>
+      )}
+
+      {alternatives.length > 0 && (
+        <div aria-labelledby="alternative-tools-heading">
+          <div class="mb-5">
+            <p class="metric-label text-ink/55">Alternativas</p>
+            <h2 id="alternative-tools-heading" class="font-display text-4xl font-bold">Tambien considera</h2>
+          </div>
+          <ToolGrid tools={alternatives} />
+        </div>
+      )}
+    </article>
+
+    <aside class="grid h-fit gap-6">
+      <ToolLinks tool={tool} />
+      <div class="surface p-5">
+        <p class="metric-label text-ink/55">Ficha tecnica</p>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex justify-between gap-4 border-b border-ink/20 pb-2">
+            <dt class="font-bold">Categoria</dt>
+            <dd>{tool.category}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-ink/20 pb-2">
+            <dt class="font-bold">Pricing</dt>
+            <dd>{tool.pricing}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-ink/20 pb-2">
+            <dt class="font-bold">Open source</dt>
+            <dd>{tool.isOpenSource ? "Si" : "No"}</dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="font-bold">Popularidad</dt>
+            <dd>{tool.popularity}/100</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

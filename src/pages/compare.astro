@@ -1,0 +1,17 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ComparisonTable from "@components/ComparisonTable.astro";
+---
+
+<BaseLayout title="Comparar herramientas | DevTool Directory" description="Compara herramientas por precio, plataforma, categoria, caso de uso y disponibilidad open source.">
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <p class="metric-label text-ink/55">Comparaciones</p>
+    <h1 class="font-display text-5xl font-bold leading-none md:text-6xl">Comparacion rapida</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-8 text-ink/75">
+      Base visual para futuras paginas tipo A vs B con recomendaciones por caso de uso.
+    </p>
+    <div class="mt-8">
+      <ComparisonTable />
+    </div>
+  </section>
+</BaseLayout>

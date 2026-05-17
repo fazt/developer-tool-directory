@@ -1,0 +1,16 @@
+---
+type Props = {
+  pricing: string;
+};
+
+const { pricing } = Astro.props;
+
+const classes: Record<string, string> = {
+  Free: "bg-acid",
+  Freemium: "bg-copper text-chalk",
+  Paid: "bg-plum text-chalk",
+  "Open Source": "bg-sea text-chalk"
+};
+---
+
+<span class:list={["inline-flex border border-ink px-2 py-1 font-mono text-[0.68rem] font-bold", classes[pricing] ?? "bg-chalk"]}>{pricing}</span>

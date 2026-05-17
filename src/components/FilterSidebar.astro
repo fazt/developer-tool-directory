@@ -1,0 +1,49 @@
+---
+import { fetchCategories, fetchTools, withCategoryCounts } from "@data/api";
+
+const pricing = ["Free", "Freemium", "Paid", "Open Source"];
+const platforms = ["Web", "Node", "Cloud", "Self-hosted", "macOS", "Windows", "Linux"];
+const tools = await fetchTools();
+const categories = await fetchCategories();
+const categoryCounts = withCategoryCounts(categories, tools);
+---
+
+<aside class="surface h-fit p-4">
+  <div class="flex items-center justify-between border-b border-ink pb-3">
+    <h2 class="font-display text-2xl font-bold">Filtros</h2>
+    <a href="/tools" class="font-mono text-xs font-bold text-sea hover:text-copper">Limpiar</a>
+  </div>
+
+  <div class="mt-5">
+    <p class="metric-label text-ink/55">Categoria</p>
+    <div class="mt-3 grid gap-2">
+      {categoryCounts.map((category) => (
+        <a class="flex items-center justify-between border border-ink/25 bg-chalk px-3 py-2 text-sm font-bold hover:border-ink hover:bg-acid" href={`/categories/${category.slug}`}>
+          <span>{category.name}</span>
+          <span class="font-mono text-xs">{category.count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <p class="metric-label text-ink/55">Precio</p>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      {pricing.map((item) => (
+        <label class="flex items-center gap-2 border border-ink/25 bg-chalk px-3 py-2 text-sm font-bold">
+          <input class="accent-sea" type="checkbox" name="pricing" value={item.toLowerCase().replace(" ", "_")} />
+          {item}
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <p class="metric-label text-ink/55">Plataforma</p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      {platforms.map((platform) => (
+        <span class="border border-ink/30 bg-paper px-2 py-1 text-xs font-bold">{platform}</span>
+      ))}
+    </div>
+  </div>
+</aside>

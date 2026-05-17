@@ -1,0 +1,35 @@
+---
+import type { Tool } from "@data/tools";
+
+type Props = {
+  tool: Tool;
+};
+
+const { tool } = Astro.props;
+---
+
+<section class="surface p-5">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="font-display text-2xl font-bold">Vista rapida</h2>
+    <span class="metric-label text-ink/55">Mock preview</span>
+  </div>
+  <div class="mt-4 overflow-hidden border border-ink bg-paper">
+    <div class="flex items-center gap-2 border-b border-ink bg-rail px-3 py-2">
+      <span class="h-2.5 w-2.5 rounded-full bg-copper"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-acid"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-sea"></span>
+      <span class="ml-auto font-mono text-[0.65rem] font-bold text-chalk/70">{tool.slug}.preview</span>
+    </div>
+    <div class="grid min-h-52 place-items-center p-6" style={`background: linear-gradient(135deg, ${tool.accent} 0%, #fffaf0 44%, #f7f3ea 100%)`}>
+      <div class="w-full max-w-sm border border-ink bg-chalk p-4 shadow-hard">
+        <p class="metric-label text-ink/55">{tool.category}</p>
+        <p class="mt-2 font-display text-4xl font-bold">{tool.name}</p>
+        <div class="mt-5 grid gap-2">
+          <span class="h-3 w-11/12 bg-ink/80"></span>
+          <span class="h-3 w-8/12 bg-ink/50"></span>
+          <span class="h-3 w-10/12 bg-ink/30"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import ToolCard from "@components/ToolCard.astro";
+import type { Tool } from "@data/tools";
+
+type Props = {
+  tools: Tool[];
+};
+
+const { tools } = Astro.props;
+---
+
+<div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  {tools.map((tool) => <ToolCard tool={tool} />)}
+</div>

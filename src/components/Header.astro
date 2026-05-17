@@ -1,0 +1,33 @@
+---
+const links = [
+  { href: "/tools", label: "Tools" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/categories", label: "Categorias" },
+  { href: "/collections", label: "Colecciones" },
+  { href: "/compare", label: "Comparar" },
+  { href: "/submit", label: "Enviar" },
+  { href: "/login", label: "Login" }
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-ink bg-paper/92 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="focus-ring flex items-center gap-3 rounded-sm">
+      <span class="grid h-10 w-10 place-items-center border border-ink bg-acid font-mono text-sm font-bold shadow-hard">DT</span>
+      <span class="min-w-0">
+        <span class="block font-display text-xl font-bold leading-none">DevTool Directory</span>
+        <span class="metric-label hidden text-ink/60 sm:block">Static marketplace index</span>
+      </span>
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Principal">
+      {links.map((link) => (
+        <a class="focus-ring rounded-sm px-3 py-2 text-sm font-bold text-ink/75 hover:bg-ink hover:text-chalk" href={link.href}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <a class="focus-ring hidden border border-ink bg-ink px-4 py-2 text-sm font-bold text-chalk shadow-hard hover:bg-sea sm:inline-flex" href="/submit">
+      Sugerir herramienta
+    </a>
+  </div>
+</header>

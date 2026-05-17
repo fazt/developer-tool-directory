@@ -1,0 +1,404 @@
+---
+type AuthMode = "login" | "register";
+
+type Props = {
+  mode: AuthMode;
+};
+
+const { mode } = Astro.props;
+
+const isRegister = mode === "register";
+const title = isRegister ? "Create your directory account" : "Welcome back";
+const subtitle = isRegister
+  ? "Save tools, compare stacks, and keep a private shortlist for your next build."
+  : "Open your saved tools, notes, and comparisons without digging through old tabs.";
+const submitLabel = isRegister ? "Create account" : "Sign in";
+const switchHref = isRegister ? "/login" : "/register";
+const switchLabel = isRegister ? "Already have an account? Sign in" : "New here? Create an account";
+---
+
+<section class="auth-shell">
+  <a class="auth-brand focus-ring" href="/">
+    <span>DT</span>
+    <strong>DevTool Directory</strong>
+  </a>
+
+  <div class="auth-wrap">
+    <aside class="auth-copy" aria-label="Authentication overview">
+      <p class="eyebrow">Private workspace</p>
+      <h1>{isRegister ? "Build a sharper developer stack library." : "Return to your developer stack library."}</h1>
+      <p>
+        Keep references organized by project, revisit comparisons, and make tool decisions with less context switching.
+      </p>
+
+      <div class="auth-metrics" aria-label="Directory stats">
+        <div>
+          <strong>6</strong>
+          <span>curated tools</span>
+        </div>
+        <div>
+          <strong>3</strong>
+          <span>starter collections</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>noise feeds</span>
+        </div>
+      </div>
+    </aside>
+
+    <form class="auth-card" data-auth-form={mode} novalidate>
+      <div>
+        <p class="eyebrow">{isRegister ? "Register" : "Login"}</p>
+        <h2>{title}</h2>
+        <p>{subtitle}</p>
+      </div>
+
+      {isRegister && (
+        <label>
+          <span>Name</span>
+          <input autocomplete="name" name="name" placeholder="Ada Lovelace" required type="text" />
+        </label>
+      )}
+
+      <label>
+        <span>Email</span>
+        <input autocomplete="email" name="email" placeholder="you@example.com" required type="email" />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input autocomplete={isRegister ? "new-password" : "current-password"} minlength="8" name="password" placeholder="Minimum 8 characters" required type="password" />
+      </label>
+
+      {isRegister && (
+        <label>
+          <span>Primary role</span>
+          <select name="role" required>
+            <option value="">Choose a role</option>
+            <option>Frontend Engineer</option>
+            <option>Backend Engineer</option>
+            <option>Founder</option>
+            <option>Product Engineer</option>
+          </select>
+        </label>
+      )}
+
+      {!isRegister && (
+        <div class="auth-row">
+          <label class="checkline">
+            <input type="checkbox" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <a href="/login">Forgot password?</a>
+        </div>
+      )}
+
+      {isRegister && (
+        <label class="checkline terms">
+          <input type="checkbox" name="terms" required />
+          <span>I agree to receive product updates about saved tools and collections.</span>
+        </label>
+      )}
+
+      <button type="submit">{submitLabel}</button>
+      <p class="auth-status" aria-live="polite"></p>
+      <a class="switch-link" href={switchHref}>{switchLabel}</a>
+    </form>
+  </div>
+</section>
+
+<script>
+  const forms = document.querySelectorAll("[data-auth-form]");
+
+  forms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const currentForm = event.currentTarget;
+      if (!(currentForm instanceof HTMLFormElement)) return;
+
+      const status = currentForm.querySelector(".auth-status");
+      if (!(status instanceof HTMLElement)) return;
+
+      if (!currentForm.checkValidity()) {
+        status.textContent = "Please complete the required fields.";
+        status.dataset.state = "error";
+        currentForm.reportValidity();
+        return;
+      }
+
+      const mode = currentForm.dataset.authForm;
+      status.textContent = mode === "register" ? "Account UI verified. Backend connection pending." : "Login UI verified. Backend connection pending.";
+      status.dataset.state = "success";
+    });
+  });
+</script>
+
+<style>
+  .auth-shell {
+    min-height: 100vh;
+    background:
+      linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px),
+      linear-gradient(rgba(23, 23, 23, 0.03) 1px, transparent 1px),
+      #f7f3ea;
+    color: #171717;
+    padding: 28px;
+    font-family: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  }
+
+  .auth-brand {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #171717;
+    text-decoration: none;
+  }
+
+  .auth-brand span {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #171717;
+    background: #c7f042;
+    display: grid;
+    place-items: center;
+    box-shadow: 4px 4px 0 #171717;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .auth-brand strong {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 24px;
+  }
+
+  .auth-wrap {
+    width: min(1120px, 100%);
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(360px, 460px);
+    gap: 44px;
+    align-items: center;
+  }
+
+  .auth-copy {
+    padding: 28px 0;
+  }
+
+  .eyebrow {
+    margin: 0;
+    width: fit-content;
+    border: 1px solid #171717;
+    background: #c7f042;
+    padding: 5px 8px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .auth-copy h1 {
+    max-width: 660px;
+    margin: 22px 0 0;
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(3rem, 6vw, 5.9rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: 0;
+  }
+
+  .auth-copy > p:not(.eyebrow) {
+    max-width: 570px;
+    margin: 24px 0 0;
+    color: rgba(23, 23, 23, 0.72);
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .auth-metrics {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 150px));
+    gap: 14px;
+  }
+
+  .auth-metrics div,
+  .auth-card {
+    border: 1px solid #171717;
+    background: rgba(255, 250, 240, 0.9);
+    box-shadow: 4px 4px 0 #171717;
+  }
+
+  .auth-metrics div {
+    min-height: 104px;
+    padding: 18px;
+  }
+
+  .auth-metrics strong,
+  .auth-metrics span {
+    display: block;
+  }
+
+  .auth-metrics strong {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  .auth-metrics span {
+    margin-top: 8px;
+    color: rgba(23, 23, 23, 0.68);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .auth-card {
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+  }
+
+  .auth-card h2 {
+    margin: 16px 0 0;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .auth-card > div > p:not(.eyebrow) {
+    margin: 12px 0 0;
+    color: rgba(23, 23, 23, 0.68);
+    line-height: 1.6;
+  }
+
+  .auth-card label {
+    display: grid;
+    gap: 8px;
+    color: #171717;
+    font-weight: 800;
+  }
+
+  .auth-card input,
+  .auth-card select {
+    min-height: 50px;
+    width: 100%;
+    border: 1px solid #171717;
+    background: #fffaf0;
+    padding: 0 14px;
+    color: #171717;
+    font: inherit;
+    font-weight: 700;
+  }
+
+  .auth-card input:focus,
+  .auth-card select:focus {
+    outline: 3px solid #126f77;
+    outline-offset: 2px;
+  }
+
+  .auth-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .checkline {
+    display: flex !important;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px !important;
+    color: rgba(23, 23, 23, 0.74);
+    font-size: 14px;
+  }
+
+  .checkline input {
+    width: 16px;
+    min-height: 16px;
+    accent-color: #126f77;
+  }
+
+  .terms {
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .auth-row a,
+  .switch-link {
+    color: #126f77;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .auth-card button {
+    min-height: 52px;
+    border: 1px solid #171717;
+    background: #171717;
+    color: #fffaf0;
+    box-shadow: 4px 4px 0 #171717;
+    cursor: pointer;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .auth-card button:hover {
+    background: #126f77;
+  }
+
+  .auth-status {
+    min-height: 22px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .auth-status[data-state="success"] {
+    color: #126f77;
+  }
+
+  .auth-status[data-state="error"] {
+    color: #b65f2a;
+  }
+
+  .switch-link {
+    justify-self: center;
+  }
+
+  @media (max-width: 860px) {
+    .auth-shell {
+      padding: 18px;
+    }
+
+    .auth-wrap {
+      margin-top: 38px;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .auth-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .auth-brand strong {
+      font-size: 20px;
+    }
+
+    .auth-card {
+      padding: 20px;
+    }
+
+    .auth-card h2 {
+      font-size: 34px;
+    }
+
+    .auth-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

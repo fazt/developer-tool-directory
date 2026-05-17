@@ -1,0 +1,38 @@
+---
+import { tools } from "@data/tools";
+
+const comparisonTools = tools.slice(0, 3);
+---
+
+<div class="overflow-x-auto border border-ink bg-chalk shadow-hard">
+  <table class="w-full min-w-[760px] border-collapse text-left">
+    <thead class="bg-rail text-chalk">
+      <tr>
+        <th class="border-r border-chalk/25 px-4 py-3 font-mono text-xs uppercase">Criterio</th>
+        {comparisonTools.map((tool) => <th class="border-r border-chalk/25 px-4 py-3 font-display text-xl">{tool.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {["pricing", "category", "platforms", "bestFor", "openSource"].map((row) => (
+        <tr class="border-t border-ink/25">
+          <td class="bg-paper px-4 py-4 font-bold">
+            {row === "pricing" && "Precio"}
+            {row === "category" && "Categoria"}
+            {row === "platforms" && "Plataformas"}
+            {row === "bestFor" && "Mejor para"}
+            {row === "openSource" && "Open source"}
+          </td>
+          {comparisonTools.map((tool) => (
+            <td class="border-l border-ink/20 px-4 py-4 text-sm">
+              {row === "pricing" && tool.pricing}
+              {row === "category" && tool.category}
+              {row === "platforms" && tool.platforms.join(", ")}
+              {row === "bestFor" && tool.useCases[0]}
+              {row === "openSource" && (tool.isOpenSource ? "Si" : "No")}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

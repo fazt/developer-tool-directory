@@ -1,0 +1,129 @@
+---
+type Props = {
+  apiBaseUrl: string;
+};
+
+const { apiBaseUrl } = Astro.props;
+
+const fields = [
+  ["name", "Nombre", "Ej. Langfuse", "text", true],
+  ["websiteUrl", "URL oficial", "https://", "url", true],
+  ["githubUrl", "GitHub", "https://github.com/...", "url", false],
+  ["docsUrl", "Docs", "https://docs...", "url", false]
+] as const;
+---
+
+<form class="surface grid gap-5 p-5" data-submit-tool-form data-api-base={apiBaseUrl}>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {fields.map(([id, label, placeholder, type, required]) => (
+      <label class="grid gap-2 font-bold" for={id}>
+        <span>{label}</span>
+        <input class="focus-ring min-h-12 border border-ink bg-chalk px-3" id={id} name={id} placeholder={placeholder} required={required} type={type} />
+      </label>
+    ))}
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="grid gap-2 font-bold" for="category">
+      <span>Categoria</span>
+      <select class="focus-ring min-h-12 border border-ink bg-chalk px-3" id="category" name="category" required>
+        <option>Frontend</option>
+        <option>Backend</option>
+        <option>DevOps</option>
+        <option>Database</option>
+        <option>AI</option>
+        <option>Testing</option>
+      </select>
+    </label>
+    <label class="grid gap-2 font-bold" for="pricing">
+      <span>Pricing</span>
+      <select class="focus-ring min-h-12 border border-ink bg-chalk px-3" id="pricing" name="pricingType" required>
+        <option value="free">Free</option>
+        <option value="freemium">Freemium</option>
+        <option value="paid">Paid</option>
+        <option value="open_source">Open Source</option>
+      </select>
+    </label>
+  </div>
+  <label class="grid gap-2 font-bold" for="description">
+    <span>Descripcion</span>
+    <textarea class="focus-ring min-h-32 border border-ink bg-chalk p-3" id="description" name="description" placeholder="Que problema resuelve y para quien sirve" required></textarea>
+  </label>
+  <label class="grid gap-2 font-bold" for="tags">
+    <span>Tags sugeridos</span>
+    <input class="focus-ring min-h-12 border border-ink bg-chalk px-3" id="tags" name="tags" placeholder="AI, Observability, Open Source" />
+  </label>
+  <button class="focus-ring w-full border border-ink bg-acid px-5 py-3 font-mono text-sm font-bold shadow-hard hover:bg-chalk disabled:cursor-wait disabled:opacity-70 sm:w-fit" type="submit">
+    Enviar sugerencia
+  </button>
+  <p class="min-h-6 text-sm font-bold text-sea" data-submit-status aria-live="polite"></p>
+</form>
+
+<script>
+  const submitToolForm = document.querySelector("[data-submit-tool-form]");
+
+  submitToolForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!(submitToolForm instanceof HTMLFormElement)) return;
+
+    const status = submitToolForm.querySelector("[data-submit-status]");
+    const button = submitToolForm.querySelector("button[type='submit']");
+    if (!(status instanceof HTMLElement) || !(button instanceof HTMLButtonElement)) return;
+
+    if (!submitToolForm.checkValidity()) {
+      status.textContent = "Completa nombre, URL oficial y descripcion.";
+      status.classList.remove("text-sea");
+      status.classList.add("text-copper");
+      submitToolForm.reportValidity();
+      return;
+    }
+
+    const data = new FormData(submitToolForm);
+    const tags = String(data.get("tags") ?? "")
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+
+    const payload = {
+      name: String(data.get("name") ?? ""),
+      websiteUrl: String(data.get("websiteUrl") ?? ""),
+      description: String(data.get("description") ?? ""),
+      githubUrl: String(data.get("githubUrl") ?? ""),
+      docsUrl: String(data.get("docsUrl") ?? ""),
+      pricingType: String(data.get("pricingType") ?? ""),
+      suggestedCategory: String(data.get("category") ?? ""),
+      suggestedTags: tags
+    };
+
+    const apiBase = submitToolForm.dataset.apiBase ?? "";
+
+    button.disabled = true;
+    status.textContent = "Enviando sugerencia a la API...";
+    status.classList.remove("text-copper", "text-sea");
+    status.classList.add("text-ink/70");
+
+    try {
+      const response = await fetch(`${apiBase}/api/submissions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({ error: "No se pudo enviar la sugerencia." }));
+        throw new Error(error.error ?? "No se pudo enviar la sugerencia.");
+      }
+
+      status.textContent = "Sugerencia enviada a la API. Queda pendiente de revision.";
+      status.classList.remove("text-copper", "text-ink/70");
+      status.classList.add("text-sea");
+      submitToolForm.reset();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "No se pudo enviar la sugerencia.";
+      status.classList.remove("text-sea", "text-ink/70");
+      status.classList.add("text-copper");
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

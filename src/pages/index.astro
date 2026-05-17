@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import SearchBar from "@components/SearchBar.astro";
+import ToolGrid from "@components/ToolGrid.astro";
+import CategoryCard from "@components/CategoryCard.astro";
+import { collections } from "@data/collections";
+import { fetchCategories, fetchTools, withCategoryCounts } from "@data/api";
+
+const tools = await fetchTools();
+const categories = await fetchCategories();
+const categoryCounts = withCategoryCounts(categories, tools);
+const featuredTools = tools.filter((tool) => tool.featured);
+const newestTools = [...tools].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, 3);
+---
+
+<BaseLayout title="DevTool Directory | Directorio de herramientas para desarrolladores" description="Descubre, compara y guarda herramientas para desarrollo web, APIs, DevOps, analytics, testing y bases de datos.">
+  <section class="border-b border-ink bg-paper">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_330px] lg:px-8">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="metric-label border border-ink bg-acid px-2 py-1">MVP static index</span>
+          <span class="metric-label border border-ink bg-chalk px-2 py-1">{tools.length} tools curadas</span>
+        </div>
+        <h1 class="mt-5 max-w-4xl font-display text-5xl font-bold leading-none md:text-7xl">
+          Encuentra la herramienta correcta antes de abrir veinte tabs.
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-ink/75">
+          Directorio compacto para descubrir stacks, revisar fichas tecnicas y comparar opciones sin convertir la primera pantalla en una postal decorativa.
+        </p>
+        <div class="mt-7">
+          <SearchBar />
+        </div>
+      </div>
+      <aside class="surface h-fit p-5">
+        <p class="metric-label text-ink/55">Radar</p>
+        <div class="mt-4 grid gap-4">
+          <div class="border border-ink bg-chalk p-4">
+            <p class="font-display text-4xl font-bold">{tools.filter((tool) => tool.isOpenSource).length}</p>
+            <p class="text-sm font-bold text-ink/65">open source en el indice</p>
+          </div>
+          <div class="border border-ink bg-chalk p-4">
+            <p class="font-display text-4xl font-bold">{categoryCounts.length}</p>
+            <p class="text-sm font-bold text-ink/65">categorias para explorar</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="metric-label text-ink/55">Featured</p>
+        <h2 class="font-display text-4xl font-bold">Herramientas populares</h2>
+      </div>
+      <a class="font-mono text-sm font-bold text-sea hover:text-copper" href="/tools">Ver todo</a>
+    </div>
+    <ToolGrid tools={featuredTools} />
+  </section>
+
+  <section class="border-y border-ink bg-rail text-chalk">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="metric-label text-acid">Categorias</p>
+          <h2 class="font-display text-4xl font-bold">Escanea por area de trabajo</h2>
+        </div>
+        <a class="font-mono text-sm font-bold text-acid hover:text-chalk" href="/categories">Todas las categorias</a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {categoryCounts.slice(0, 6).map((category) => <CategoryCard category={category} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
+    <div>
+      <p class="metric-label text-ink/55">Recientes</p>
+      <h2 class="font-display text-4xl font-bold">Nuevas entradas</h2>
+      <div class="mt-5">
+        <ToolGrid tools={newestTools} />
+      </div>
+    </div>
+    <div>
+      <p class="metric-label text-ink/55">Curado</p>
+      <h2 class="font-display text-4xl font-bold">Colecciones</h2>
+      <div class="mt-5 grid gap-4">
+        {collections.map((collection) => (
+          <a href="/collections" class="surface block p-5 hover:-translate-y-1">
+            <p class="font-display text-2xl font-bold">{collection.name}</p>
+            <p class="mt-2 text-sm leading-6 text-ink/70">{collection.description}</p>
+            <p class="metric-label mt-4 text-sea">{collection.tools.length} referencias</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

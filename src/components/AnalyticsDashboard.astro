@@ -1,0 +1,792 @@
+---
+const assets = {
+  teslaVector: "https://www.figma.com/api/mcp/asset/860e9c86-9013-417b-a586-e46343be9d0d",
+  teslaMark: "https://www.figma.com/api/mcp/asset/a03a3526-c687-436e-9583-56991735d7b8",
+  foodSafety: "https://www.figma.com/api/mcp/asset/64162853-e28f-4054-8795-b15837240bee",
+  compliance: "https://www.figma.com/api/mcp/asset/2f3d3966-5ad3-495b-ae64-7011c6c439bf",
+  networking: "https://www.figma.com/api/mcp/asset/891a4ea3-af93-434f-8df8-842d62ee327d",
+  covid: "https://www.figma.com/api/mcp/asset/f56f0464-68e8-4169-b925-5e12400176d4",
+  cyber: "https://www.figma.com/api/mcp/asset/40619e4a-5824-4784-98ec-e35f33fda815",
+  social: "https://www.figma.com/api/mcp/asset/94418c46-90cc-40eb-bb6e-55514aa420fe",
+  user: "https://www.figma.com/api/mcp/asset/b1869f2d-a1dc-4091-bbc5-6660771cb064",
+  thomas: "https://www.figma.com/api/mcp/asset/e75627d5-af5c-4e4a-b8a7-da277c8a1f93",
+  mathiyazhagan: "https://www.figma.com/api/mcp/asset/5beeda02-d070-4144-83e8-e77c9a1f5853",
+  chuang: "https://www.figma.com/api/mcp/asset/49466bf4-30c6-4439-81aa-09f063c07539",
+  silverman: "https://www.figma.com/api/mcp/asset/23e7bd5d-ee0e-419b-a4a8-3f4747b98dda"
+};
+
+const navItems = [
+  { label: "Reports", icon: "⌁", active: true },
+  { label: "Library", icon: "♦" },
+  { label: "People", icon: "♣" },
+  { label: "Activities", icon: "▣" }
+];
+
+const supportItems = [
+  { label: "Get Started", icon: "?" },
+  { label: "Settings", icon: "⚙" }
+];
+
+const metrics = [
+  { label: "Active Users", value: "27", muted: "/80" },
+  { label: "Questions Answered", value: "3,298" },
+  { label: "Av. Session Length", value: "2m 34s" },
+  { label: "Starting Knowledge", value: "64%", info: true },
+  { label: "Current Knowledge", value: "86%" },
+  { label: "Knowledge Gain", value: "+34%" }
+];
+
+const months = [
+  ["JAN", 110],
+  ["FEB", 145],
+  ["MAR", 145],
+  ["APR", 240],
+  ["MAY", 278],
+  ["JUN", 205],
+  ["JUL", 242],
+  ["AUG", 105],
+  ["SEP", 275],
+  ["OCT", 333],
+  ["NOV", 367],
+  ["DEC", 405]
+];
+
+const weakestTopics = [
+  { name: "Food Safety", score: 74, image: assets.foodSafety },
+  { name: "Compliance Basics Procedures", score: 52, image: assets.compliance },
+  { name: "Company Networking", score: 36, image: assets.networking }
+];
+
+const strongestTopics = [
+  { name: "Covid Protocols", score: 95, image: assets.covid },
+  { name: "Cyber Security Basics", score: 92, image: assets.cyber },
+  { name: "Social Media Policies", score: 89, image: assets.social }
+];
+
+const users = [
+  { name: "Jesse Thomas", detail: "637 Points - 98% Correct", rank: 1, trend: "up", image: assets.thomas },
+  { name: "Thisal Mathiyazhagan", detail: "637 Points - 89% Correct", rank: 2, trend: "down", image: assets.mathiyazhagan },
+  { name: "Helen Chuang", detail: "637 Points - 88% Correct", rank: 3, trend: "up", image: assets.chuang },
+  { name: "Lura Silverman", detail: "637 Points", rank: 4, trend: "up", image: assets.silverman }
+];
+
+const groups = [
+  { name: "Houston Facility", detail: "52 Points / User - 97% Correct", rank: 1, trend: "up" },
+  { name: "Test Group", detail: "52 Points / User - 95% Correct", rank: 2, trend: "down" },
+  { name: "Sales Leadership", detail: "52 Points / User - 87% Correct", rank: 3, trend: "up" },
+  { name: "Northeast Region", detail: "52 Points / User", rank: 4, trend: "up" }
+];
+---
+
+<section class="analytics-shell" aria-label="Analytics dashboard">
+  <aside class="analytics-sidebar" aria-label="Dashboard navigation">
+    <a class="tesla-logo" href="/dashboard" aria-label="Tesla reports dashboard">
+      <img src={assets.teslaMark} alt="" />
+      <img src={assets.teslaVector} alt="Tesla" />
+    </a>
+
+    <nav class="dashboard-nav" aria-label="Reports">
+      {navItems.map((item) => (
+        <a class:list={["dashboard-nav-item", { active: item.active }]} href="#">
+          <span>{item.icon}</span>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="support-block">
+      <p>Support</p>
+      {supportItems.map((item) => (
+        <a class="dashboard-nav-item" href="#">
+          <span>{item.icon}</span>
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="profile-mini">
+      <img src={assets.user} alt="Sam Wheeler" />
+      <div>
+        <strong>Sam Wheeler</strong>
+        <span>samwheeler@example.com</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="analytics-main">
+    <header class="analytics-topbar">
+      <h1>Reports</h1>
+      <button type="button" aria-label="Download report">
+        <span>⌄</span>
+        Download
+      </button>
+    </header>
+
+    <div class="filters-row" aria-label="Report filters">
+      <button type="button">Timeframe: <strong>All-time</strong><span>⌄</span></button>
+      <button type="button">People: <strong>All</strong><span>⌄</span></button>
+      <button type="button">Topic: <strong>All</strong><span>⌄</span></button>
+    </div>
+
+    <section class="dashboard-grid">
+      <div class="metrics-grid">
+        {metrics.map((metric) => (
+          <article class="metric-card">
+            <p>{metric.label}{metric.info && <span aria-hidden="true"> ⓘ</span>}</p>
+            <strong>{metric.value}<span>{metric.muted}</span></strong>
+            {metric.value.includes("%") && (
+              <svg viewBox="0 0 96 28" aria-hidden="true">
+                <path d="M2 18 C12 21 16 10 25 17 S38 25 48 15 60 18 69 11 82 2 94 8" />
+              </svg>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <article class="activity-card">
+        <div class="card-heading">
+          <h2>Activity</h2>
+          <button type="button">Month⌄</button>
+        </div>
+        <div class="bar-chart" aria-label="Monthly activity bar chart">
+          <div class="axis">
+            <span>400</span>
+            <span>300</span>
+            <span>200</span>
+            <span>100</span>
+            <span>0</span>
+          </div>
+          <div class="bars">
+            {months.map(([month, value]) => (
+              <div class="bar-item">
+                <span class="bar-track"><span class="bar-fill" style={`height:${Number(value) / 4.1}%`}></span></span>
+                <small>{month}</small>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <h2>Weakest Topics</h2>
+        <div class="topic-list weak">
+          {weakestTopics.map((topic) => (
+            <div class="topic-row">
+              <img src={topic.image} alt="" />
+              <div>
+                <div class="topic-title">
+                  <strong>{topic.name}</strong>
+                  <span>{topic.score}% <em>Correct</em></span>
+                </div>
+                <span class="progress-track"><span style={`width:${topic.score}%`}></span></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <h2>Strongest Topics</h2>
+        <div class="topic-list strong">
+          {strongestTopics.map((topic) => (
+            <div class="topic-row">
+              <img src={topic.image} alt="" />
+              <div>
+                <div class="topic-title">
+                  <strong>{topic.name}</strong>
+                  <span>{topic.score}% <em>Correct</em></span>
+                </div>
+                <span class="progress-track"><span style={`width:${topic.score}%`}></span></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="leaderboard-card">
+        <h2>User Leaderboard</h2>
+        <div class="leaderboard-list">
+          {users.map((user) => (
+            <div class="leaderboard-row">
+              <img src={user.image} alt="" />
+              <div>
+                <strong>{user.name}</strong>
+                <span>{user.detail}</span>
+              </div>
+              <b>{user.rank}</b>
+              <i class={user.trend}>{user.trend === "up" ? "▲" : "▼"}</i>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="leaderboard-card">
+        <h2>Groups Leaderboard</h2>
+        <div class="leaderboard-list group-list">
+          {groups.map((group) => (
+            <div class="leaderboard-row">
+              <div>
+                <strong>{group.name}</strong>
+                <span>{group.detail}</span>
+              </div>
+              <b>{group.rank}</b>
+              <i class={group.trend}>{group.trend === "up" ? "▲" : "▼"}</i>
+            </div>
+          ))}
+        </div>
+      </article>
+    </section>
+  </main>
+</section>
+
+<style>
+  .analytics-shell {
+    --blue: #1b59f8;
+    --text: #151e23;
+    --muted: #808080;
+    --line: #eff0f6;
+    min-height: 100vh;
+    padding: 42px;
+    background: #f9f9f9;
+    color: var(--text);
+    display: grid;
+    grid-template-columns: 206px minmax(0, 1fr);
+    gap: 32px;
+    font-family: Inter, Roboto, "Segoe UI", sans-serif;
+  }
+
+  .analytics-sidebar,
+  .analytics-main {
+    background: #fff;
+    border: 1px solid rgba(239, 240, 246, 0.9);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.06);
+  }
+
+  .analytics-sidebar {
+    min-height: calc(100vh - 84px);
+    border-radius: 22px;
+    padding: 35px 22px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tesla-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 138px;
+    height: 20px;
+    margin: 0 auto 34px;
+  }
+
+  .tesla-logo img:first-child {
+    width: 22px;
+    height: 17px;
+  }
+
+  .tesla-logo img:last-child {
+    width: 107px;
+    height: 17px;
+  }
+
+  .dashboard-nav,
+  .support-block {
+    display: grid;
+    gap: 12px;
+  }
+
+  .dashboard-nav-item {
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #4d4d4d;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .dashboard-nav-item span {
+    width: 17px;
+    text-align: center;
+    color: #4d4d4d;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .dashboard-nav-item.active {
+    background: #e9efff;
+    color: var(--blue);
+  }
+
+  .dashboard-nav-item.active span {
+    color: var(--blue);
+  }
+
+  .support-block {
+    margin-top: 138px;
+  }
+
+  .support-block p {
+    margin: 0 0 4px 13px;
+    color: #808080;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .profile-mini {
+    margin-top: auto;
+    padding: 26px 10px 0;
+    border-top: 1px solid #ececec;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .profile-mini img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .profile-mini strong,
+  .profile-mini span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .profile-mini strong {
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .profile-mini span {
+    color: #808080;
+    font-size: 10px;
+  }
+
+  .analytics-main {
+    border-radius: 0 26px 26px 0;
+    padding: 42px 42px 46px;
+    overflow: hidden;
+  }
+
+  .analytics-topbar {
+    min-height: 50px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .analytics-topbar h1 {
+    margin: 0;
+    color: #000;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .analytics-topbar button,
+  .filters-row button,
+  .card-heading button {
+    border: 0;
+    background: transparent;
+    color: #0f2552;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .analytics-topbar button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #000;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .filters-row {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .filters-row button {
+    height: 42px;
+    padding: 0 17px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #fff;
+    color: #4d4d4d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .filters-row strong {
+    color: #000;
+  }
+
+  .dashboard-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(330px, 1fr);
+    gap: 18px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .metric-card,
+  .activity-card,
+  .topic-card,
+  .leaderboard-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.045);
+  }
+
+  .metric-card {
+    min-height: 126px;
+    padding: 20px 15px 14px;
+    overflow: hidden;
+  }
+
+  .metric-card p {
+    margin: 0 0 20px;
+    color: #4d4d4d;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .metric-card strong {
+    color: #000;
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+  }
+
+  .metric-card strong span {
+    color: #808080;
+    font-weight: 500;
+  }
+
+  .metric-card svg {
+    width: 96px;
+    height: 28px;
+    margin-top: 12px;
+  }
+
+  .metric-card path {
+    fill: none;
+    stroke: #2458ff;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .activity-card {
+    min-height: 268px;
+    padding: 18px 18px 18px;
+  }
+
+  .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-heading h2,
+  .topic-card h2,
+  .leaderboard-card h2 {
+    margin: 0;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .card-heading button {
+    color: #0f2552;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .bar-chart {
+    height: 210px;
+    margin-top: 13px;
+    display: grid;
+    grid-template-columns: 31px 1fr;
+    gap: 10px;
+  }
+
+  .axis {
+    padding: 12px 0 27px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    gap: 13px;
+  }
+
+  .bar-item {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 11px;
+  }
+
+  .bar-track {
+    position: relative;
+    width: 10px;
+    height: 166px;
+    border-radius: 999px;
+    background: #f1f5ff;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #75a0ff, #1b59f8);
+  }
+
+  .bar-item small {
+    color: rgba(0, 0, 0, 0.35);
+    font-size: 8px;
+    font-weight: 700;
+  }
+
+  .topic-card,
+  .leaderboard-card {
+    min-height: 234px;
+    padding: 22px 24px;
+  }
+
+  .topic-list,
+  .leaderboard-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 22px;
+  }
+
+  .topic-row {
+    display: grid;
+    grid-template-columns: 51px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+  }
+
+  .topic-row img {
+    width: 51px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .topic-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .topic-title strong {
+    color: #000;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 18px;
+  }
+
+  .topic-title span {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .topic-title em {
+    color: rgba(0, 0, 0, 0.3);
+    font-style: normal;
+  }
+
+  .progress-track {
+    height: 9px;
+    margin-top: 9px;
+    border-radius: 999px;
+    display: block;
+    overflow: hidden;
+  }
+
+  .progress-track span {
+    height: 100%;
+    border-radius: inherit;
+    display: block;
+  }
+
+  .topic-list.weak .progress-track {
+    background: rgba(255, 64, 128, 0.16);
+  }
+
+  .topic-list.weak .progress-track span {
+    background: linear-gradient(90deg, #ffbf1a, #ff4080);
+  }
+
+  .topic-list.strong .progress-track {
+    background: rgba(47, 234, 155, 0.18);
+  }
+
+  .topic-list.strong .progress-track span {
+    background: linear-gradient(90deg, #7fdd53, #2fea9b);
+  }
+
+  .leaderboard-card {
+    min-height: 266px;
+  }
+
+  .leaderboard-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 16px 12px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .group-list .leaderboard-row {
+    grid-template-columns: minmax(0, 1fr) 16px 12px;
+  }
+
+  .leaderboard-row img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .leaderboard-row strong,
+  .leaderboard-row span {
+    display: block;
+  }
+
+  .leaderboard-row strong {
+    color: #000;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 18px;
+  }
+
+  .leaderboard-row span {
+    color: #808080;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  .leaderboard-row b {
+    color: #151e23;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .leaderboard-row i {
+    font-size: 13px;
+    font-style: normal;
+  }
+
+  .leaderboard-row i.up {
+    color: #2fea9b;
+  }
+
+  .leaderboard-row i.down {
+    color: #ff3b30;
+  }
+
+  @media (max-width: 1180px) {
+    .analytics-shell {
+      padding: 24px;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .analytics-main {
+      padding: 32px 26px;
+    }
+
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .activity-card {
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .analytics-shell {
+      padding: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    .analytics-sidebar {
+      min-height: auto;
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .dashboard-nav,
+    .support-block {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .support-block {
+      margin-top: 24px;
+    }
+
+    .profile-mini {
+      margin-top: 24px;
+    }
+
+    .analytics-main {
+      border-radius: 22px;
+      padding: 24px 16px;
+    }
+
+    .filters-row,
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .topic-title {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bars {
+      gap: 7px;
+    }
+  }
+</style>
